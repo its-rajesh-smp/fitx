@@ -1,4 +1,4 @@
-import { api, type ApiEnvelope } from "@/libs/api";
+import { api, type ApiEnvelope } from "@/lib/api";
 
 export interface ExerciseVideo {
   id: string;

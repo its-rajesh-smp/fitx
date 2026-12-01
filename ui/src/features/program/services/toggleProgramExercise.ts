@@ -1,4 +1,4 @@
-import { api, type ApiEnvelope } from "@/libs/api";
+import { api, type ApiEnvelope } from "@/lib/api";
 import type { ProgramExercise } from "@/features/program/types/program";
 
 export const toggleProgramExercise = async (
