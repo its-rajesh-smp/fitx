@@ -1,6 +1,6 @@
 import { ChatComposer } from "@/features/chat/components/ChatComposer";
 import type { SendChatMessage } from "@/features/chat/types/chatUi";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 import { Apple, CalendarDays, Sparkles } from "lucide-react";
 
 // Pastel trios group the starters without turning the row into a rainbow.
@@ -81,7 +81,7 @@ export function EmptyChatState({
               disabled={isStreaming}
               onClick={() => void onSend(prompt)}
               className={cn(
-                "group flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition duration-200 hover:shadow-card disabled:opacity-60 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:p-4 sm:hover:-translate-y-0.5",
+                "group hover:shadow-card flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition duration-200 disabled:opacity-60 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:p-4 sm:hover:-translate-y-0.5",
                 tone,
               )}
             >

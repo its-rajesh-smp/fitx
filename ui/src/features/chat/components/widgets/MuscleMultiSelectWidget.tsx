@@ -11,7 +11,7 @@ import {
   WIDGET_CHIP_CLASS,
   WIDGET_CHIP_SELECTED_CLASS,
 } from "@/features/chat/constants/widgetTones";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 export function MuscleMultiSelectWidget({
   disabled,
@@ -68,7 +68,7 @@ export function MuscleMultiSelectWidget({
                 disabled={disabled}
                 aria-pressed={isSelected}
                 className={cn(
-                  "hover:border-accent-edge/50 hover:bg-violet-tint/50 h-auto min-h-11 justify-start rounded-2xl border-border bg-white px-3 py-2.5",
+                  "hover:border-accent-edge/50 hover:bg-violet-tint/50 border-border h-auto min-h-11 justify-start rounded-2xl bg-white px-3 py-2.5",
                   isSelected &&
                     "border-accent-edge bg-accent hover:bg-accent text-foreground",
                 )}
@@ -77,7 +77,8 @@ export function MuscleMultiSelectWidget({
                 <span
                   className={cn(
                     "mr-2 flex size-5 items-center justify-center rounded-full border",
-                    isSelected && "border-accent-edge bg-accent-edge text-white",
+                    isSelected &&
+                      "border-accent-edge bg-accent-edge text-white",
                   )}
                 >
                   {isSelected && <Check className="size-3" />}

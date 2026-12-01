@@ -4,7 +4,7 @@ import { Logo } from "@/features/landing/components/ui/Logo";
 import { NAV_LINKS, SITE } from "@/features/landing/constants/site";
 import { useActiveSection } from "@/features/landing/hooks/useActiveSection";
 import { useScrolled } from "@/features/landing/hooks/useScrolled";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 
@@ -17,7 +17,7 @@ export function SiteNav() {
       <nav
         aria-label="Main"
         className={cn(
-          "pointer-events-auto mx-auto flex h-14 max-w-3xl items-center justify-between rounded-full border border-line bg-surface/75 pr-2 pl-5 backdrop-blur-xl transition-shadow duration-300",
+          "border-line bg-surface/75 pointer-events-auto mx-auto flex h-14 max-w-3xl items-center justify-between rounded-full border pr-2 pl-5 backdrop-blur-xl transition-shadow duration-300",
           scrolled ? "shadow-float" : "shadow-card",
         )}
       >
@@ -31,7 +31,7 @@ export function SiteNav() {
               {active === link.id && (
                 <motion.span
                   layoutId="nav-pill"
-                  className="absolute inset-0 rounded-full border border-accent-edge/50 bg-accent"
+                  className="border-accent-edge/50 bg-accent absolute inset-0 rounded-full border"
                   transition={{ type: "spring", stiffness: 380, damping: 40 }}
                 />
               )}

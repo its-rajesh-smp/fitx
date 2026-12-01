@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { registerUser } from "@/features/auth/services/registerUser";
 import { getAuthError } from "@/features/auth/helpers/getAuthError";
 import { useAuthStore } from "@/features/auth/stores/useAuthStore";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 import { AuthField, AuthFormCard } from "./AuthFormCard";
 import { AUTH_INPUT_CLASS, AUTH_PRIMARY_BUTTON_CLASS } from "./authStyles";
 import { registerSchema, type RegisterValues } from "./authSchemas";
@@ -36,7 +36,7 @@ export function RegisterForm() {
       footer={
         <>
           Already have an account?{" "}
-          <Link className="font-semibold text-ink hover:underline" to="/login">
+          <Link className="text-ink font-semibold hover:underline" to="/login">
             Sign in
           </Link>
         </>
@@ -81,7 +81,7 @@ export function RegisterForm() {
           />
         </AuthField>
         {mutation.error && (
-          <p className="text-[12px] text-danger">
+          <p className="text-danger text-[12px]">
             {getAuthError(mutation.error)}
           </p>
         )}

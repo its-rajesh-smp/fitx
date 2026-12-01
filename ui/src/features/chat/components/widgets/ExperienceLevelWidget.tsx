@@ -4,7 +4,7 @@ import {
   WIDGET_OPTION_CLASS,
   WIDGET_TONES,
 } from "@/features/chat/constants/widgetTones";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const EXPERIENCE_OPTIONS = [
   {
@@ -36,8 +36,7 @@ export function ExperienceLevelWidget({
 }) {
   return (
     <div className="mt-4 grid gap-2">
-      {EXPERIENCE_OPTIONS.map(
-        ({ label, description, Icon, iconClassName }) => (
+      {EXPERIENCE_OPTIONS.map(({ label, description, Icon, iconClassName }) => (
         <Button
           key={label}
           type="button"
@@ -64,8 +63,7 @@ export function ExperienceLevelWidget({
           </span>
           <ArrowRight className="text-subtle group-hover:text-foreground size-4 shrink-0 transition group-hover:translate-x-0.5" />
         </Button>
-        ),
-      )}
+      ))}
     </div>
   );
 }

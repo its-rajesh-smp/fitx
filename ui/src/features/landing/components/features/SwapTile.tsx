@@ -6,15 +6,23 @@ import { ThinkingDots } from "@/features/landing/components/ui/ThinkingDots";
 import { TileBackdrop } from "@/features/landing/components/features/TileBackdrop";
 import { TileHeading } from "@/features/landing/components/features/TileHeading";
 import { SWAP_DEMO } from "@/features/landing/data/landing";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 type SwapState = "idle" | "thinking" | "swapped";
 
-function ExerciseRow({ name, detail, swapped }: { name: string; detail: string; swapped: boolean }) {
+function ExerciseRow({
+  name,
+  detail,
+  swapped,
+}: {
+  name: string;
+  detail: string;
+  swapped: boolean;
+}) {
   return (
     <div
       className={cn(
-        "flex animate-pop items-center gap-3 rounded-2xl border bg-surface px-3 py-2.5 shadow-card",
+        "animate-pop bg-surface shadow-card flex items-center gap-3 rounded-2xl border px-3 py-2.5",
         swapped ? "border-accent-edge/60" : "border-line",
       )}
     >
@@ -28,10 +36,12 @@ function ExerciseRow({ name, detail, swapped }: { name: string; detail: string; 
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold">{name}</p>
-        <p className="truncate text-xs text-muted">{detail}</p>
+        <p className="text-muted truncate text-xs">{detail}</p>
       </div>
       {swapped && (
-        <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold">Swapped</span>
+        <span className="bg-accent rounded-full px-2 py-0.5 text-[11px] font-semibold">
+          Swapped
+        </span>
       )}
     </div>
   );
@@ -49,7 +59,12 @@ export function SwapTile({ className }: { className?: string }) {
   const exercise = state === "swapped" ? SWAP_DEMO.after : SWAP_DEMO.before;
 
   return (
-    <Card className={cn("relative isolate flex flex-col gap-6 overflow-hidden", className)}>
+    <Card
+      className={cn(
+        "relative isolate flex flex-col gap-6 overflow-hidden",
+        className,
+      )}
+    >
       <TileBackdrop src={swapImage} />
       <TileHeading
         tone="violet"
@@ -58,7 +73,7 @@ export function SwapTile({ className }: { className?: string }) {
         text="Sore knee, busy Thursday, no dumbbells this week? Ask, and your plan updates in place."
       />
 
-      <div className="mt-auto grid grid-cols-1 gap-3 rounded-[20px] bg-sunken p-3 sm:p-4">
+      <div className="bg-sunken mt-auto grid grid-cols-1 gap-3 rounded-[20px] p-3 sm:p-4">
         <ExerciseRow
           key={exercise.name}
           name={exercise.name}
@@ -68,7 +83,10 @@ export function SwapTile({ className }: { className?: string }) {
 
         {/* The invisible reply reserves its space, so the card keeps one height in every state. */}
         <div className="grid">
-          <p aria-hidden className="invisible col-start-1 row-start-1 text-[13px] leading-relaxed">
+          <p
+            aria-hidden
+            className="invisible col-start-1 row-start-1 text-[13px] leading-relaxed"
+          >
             {SWAP_DEMO.reply}
           </p>
           {state === "thinking" && (
@@ -77,32 +95,40 @@ export function SwapTile({ className }: { className?: string }) {
             </span>
           )}
           {state === "swapped" && (
-            <p className="col-start-1 row-start-1 animate-pop text-[13px] leading-relaxed text-ink-soft">
+            <p className="animate-pop text-ink-soft col-start-1 row-start-1 text-[13px] leading-relaxed">
               {SWAP_DEMO.reply}
             </p>
           )}
         </div>
 
-        <div className="flex h-11 items-center gap-2 rounded-full border border-line bg-surface pr-1.5 pl-4">
-          <p className="min-w-0 flex-1 truncate text-[13px]">{SWAP_DEMO.request}</p>
+        <div className="border-line bg-surface flex h-11 items-center gap-2 rounded-full border pr-1.5 pl-4">
+          <p className="min-w-0 flex-1 truncate text-[13px]">
+            {SWAP_DEMO.request}
+          </p>
           {state === "swapped" ? (
             <button
               type="button"
               onClick={() => setState("idle")}
               aria-label="Reset the demo"
-              className="group flex size-8 items-center justify-center rounded-full bg-sunken text-muted transition-colors hover:text-ink"
+              className="group bg-sunken text-muted hover:text-ink flex size-8 items-center justify-center rounded-full transition-colors"
             >
-              <RotateCcw aria-hidden className="size-4 transition-transform duration-300 group-hover:-rotate-45" />
+              <RotateCcw
+                aria-hidden
+                className="size-4 transition-transform duration-300 group-hover:-rotate-45"
+              />
             </button>
           ) : (
             <button
               type="button"
               disabled={state === "thinking"}
               onClick={() => setState("thinking")}
-              className="group flex h-8 items-center gap-1.5 rounded-full bg-ink pr-2 pl-3 text-xs font-semibold text-white transition-[background-color,transform] hover:bg-ink-soft active:scale-95 disabled:bg-line disabled:text-subtle"
+              className="group bg-ink hover:bg-ink-soft disabled:bg-line disabled:text-subtle flex h-8 items-center gap-1.5 rounded-full pr-2 pl-3 text-xs font-semibold text-white transition-[background-color,transform] active:scale-95"
             >
               Send
-              <ArrowUp aria-hidden className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+              <ArrowUp
+                aria-hidden
+                className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+              />
             </button>
           )}
         </div>

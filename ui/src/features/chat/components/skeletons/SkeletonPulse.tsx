@@ -1,6 +1,5 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 export function SkeletonPulse({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-lg bg-muted", className)} />;
+  return <div className={cn("bg-muted animate-pulse rounded-lg", className)} />;
 }
-

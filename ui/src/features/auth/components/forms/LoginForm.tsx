@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { loginUser } from "@/features/auth/services/loginUser";
 import { getAuthError } from "@/features/auth/helpers/getAuthError";
 import { useAuthStore } from "@/features/auth/stores/useAuthStore";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 import { AuthField, AuthFormCard } from "./AuthFormCard";
 import { AUTH_INPUT_CLASS, AUTH_PRIMARY_BUTTON_CLASS } from "./authStyles";
 import { loginSchema, type LoginValues } from "./authSchemas";
@@ -34,7 +34,10 @@ export function LoginForm() {
       footer={
         <>
           Don&apos;t have an account?{" "}
-          <Link className="font-semibold text-ink hover:underline" to="/register">
+          <Link
+            className="text-ink font-semibold hover:underline"
+            to="/register"
+          >
             Sign up
           </Link>
         </>
@@ -68,7 +71,7 @@ export function LoginForm() {
           />
         </AuthField>
         {mutation.error && (
-          <p className="text-[12px] text-danger">
+          <p className="text-danger text-[12px]">
             {getAuthError(mutation.error)}
           </p>
         )}

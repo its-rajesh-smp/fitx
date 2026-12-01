@@ -1,6 +1,6 @@
 import { Check, Play } from "lucide-react";
 import type { PlanExercise } from "@/features/landing/data/plan";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 export function ExerciseCheckRow({
   exercise,
@@ -14,7 +14,7 @@ export function ExerciseCheckRow({
   onToggle: () => void;
 }) {
   return (
-    <li className="group flex animate-pop items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-2.5 shadow-card sm:px-4">
+    <li className="group animate-pop border-line bg-surface shadow-card flex items-center gap-3 rounded-2xl border px-3 py-2.5 sm:px-4">
       <button
         type="button"
         role="checkbox"
@@ -23,17 +23,22 @@ export function ExerciseCheckRow({
         onClick={onToggle}
         className={cn(
           "flex size-6 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-200 active:scale-90",
-          done ? "border-accent-edge bg-accent-edge text-white" : "border-line-strong hover:border-ink",
+          done
+            ? "border-accent-edge bg-accent-edge text-white"
+            : "border-line-strong hover:border-ink",
         )}
       >
         <Check
           aria-hidden
           strokeWidth={3}
-          className={cn("size-3.5 transition-all duration-200", done ? "scale-100 opacity-100" : "scale-50 opacity-0")}
+          className={cn(
+            "size-3.5 transition-all duration-200",
+            done ? "scale-100 opacity-100" : "scale-50 opacity-0",
+          )}
         />
       </button>
 
-      <span className="hidden w-5 font-mono text-[11px] text-subtle sm:block">
+      <span className="text-subtle hidden w-5 font-mono text-[11px] sm:block">
         {String(order).padStart(2, "0")}
       </span>
 
@@ -41,23 +46,23 @@ export function ExerciseCheckRow({
         <p
           className={cn(
             "truncate text-sm font-semibold transition-colors duration-200",
-            done && "text-subtle line-through decoration-line-strong",
+            done && "text-subtle decoration-line-strong line-through",
           )}
         >
           {exercise.name}
         </p>
-        <p className="truncate text-xs text-muted">
+        <p className="text-muted truncate text-xs">
           {exercise.muscle} · rest {exercise.rest}s
         </p>
       </div>
 
-      <span className="font-mono text-xs text-ink-soft tabular-nums">
+      <span className="text-ink-soft font-mono text-xs tabular-nums">
         {exercise.sets} × {exercise.reps}
       </span>
 
       <span
         aria-hidden
-        className="hidden size-8 items-center justify-center rounded-full bg-sunken text-muted transition-colors group-hover:bg-ink group-hover:text-white sm:flex"
+        className="bg-sunken text-muted group-hover:bg-ink hidden size-8 items-center justify-center rounded-full transition-colors group-hover:text-white sm:flex"
       >
         <Play className="ml-0.5 size-3.5 fill-current" />
       </span>

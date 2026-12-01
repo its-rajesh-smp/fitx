@@ -5,13 +5,18 @@ import { TileBackdrop } from "@/features/landing/components/features/TileBackdro
 import { TileHeading } from "@/features/landing/components/features/TileHeading";
 import { EQUIPMENT_CHOICES } from "@/features/landing/data/landing";
 import { useToggleSet } from "@/features/landing/hooks/useToggleSet";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 export function GearTile({ className }: { className?: string }) {
   const { selected, toggle } = useToggleSet<string>(["Body only", "Dumbbell"]);
 
   return (
-    <Card className={cn("relative isolate flex flex-col gap-6 overflow-hidden", className)}>
+    <Card
+      className={cn(
+        "relative isolate flex flex-col gap-6 overflow-hidden",
+        className,
+      )}
+    >
       <TileBackdrop src={gearImage} />
       <TileHeading
         tone="iris"

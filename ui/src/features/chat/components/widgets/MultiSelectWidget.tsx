@@ -5,7 +5,7 @@ import {
   WIDGET_CHIP_CLASS,
   WIDGET_CHIP_SELECTED_CLASS,
 } from "@/features/chat/constants/widgetTones";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 export function MultiSelectWidget({
   options,

@@ -1,5 +1,5 @@
 import { Dumbbell } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const SIZES = {
   sm: { box: "size-7", icon: "size-3.5" },
@@ -23,7 +23,10 @@ export function BrandMark({
         className,
       )}
     >
-      <Dumbbell className={cn("rotate-45", SIZES[size].icon)} strokeWidth={2.25} />
+      <Dumbbell
+        className={cn("rotate-45", SIZES[size].icon)}
+        strokeWidth={2.25}
+      />
     </span>
   );
 }

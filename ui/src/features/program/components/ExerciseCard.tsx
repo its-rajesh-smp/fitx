@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useExerciseVideos } from "@/features/program/hooks/useExerciseVideos";
 import type { ProgramExercise } from "@/features/program/types/program";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 // Pastel trios, not traffic lights.
 const difficultyStyles = {
@@ -54,7 +54,8 @@ export function ExerciseCard({
         <p
           className={cn(
             "truncate text-[14px] font-semibold",
-            exercise.isCompleted && "text-muted-foreground line-through decoration-accent-deep",
+            exercise.isCompleted &&
+              "text-muted-foreground decoration-accent-deep line-through",
           )}
         >
           {exercise.exercise.name}

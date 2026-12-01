@@ -4,7 +4,7 @@ import {
   WIDGET_OPTION_CLASS,
   WIDGET_TONES,
 } from "@/features/chat/constants/widgetTones";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const DURATION_OPTIONS = [
   {

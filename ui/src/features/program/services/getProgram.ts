@@ -1,4 +1,4 @@
-import { api, type ApiEnvelope } from "@/lib/api";
+import { api, type ApiEnvelope } from "@/libs/api";
 import type { ProgramPlan } from "@/features/program/types/program";
 
 export const getProgram = async (): Promise<ProgramPlan | null> => {

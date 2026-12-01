@@ -1,12 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import type { ComponentProps } from "react";
 import { Link } from "react-router-dom";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const VARIANTS = {
   primary: "bg-ink text-white hover:bg-ink-soft",
-  accent: "bg-accent border border-accent-edge/70 text-ink hover:bg-accent-deep",
-  secondary: "bg-surface border border-line text-ink shadow-card hover:bg-sunken",
+  accent:
+    "bg-accent border border-accent-edge/70 text-ink hover:bg-accent-deep",
+  secondary:
+    "bg-surface border border-line text-ink shadow-card hover:bg-sunken",
 } as const;
 
 const SIZES = {
@@ -42,7 +44,7 @@ export function ButtonLink({
       {withArrow && (
         <ArrowRight
           aria-hidden
-          className="size-4 transition-transform duration-200 ease-calm group-hover:translate-x-0.5"
+          className="ease-calm size-4 transition-transform duration-200 group-hover:translate-x-0.5"
         />
       )}
     </>

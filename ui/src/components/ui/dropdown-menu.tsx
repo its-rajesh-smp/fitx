@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 interface DropdownMenuItem {
   label: string;
@@ -29,14 +29,14 @@ export function DropdownMenu({
         <DropdownMenuPrimitive.Content
           align={align}
           sideOffset={6}
-          className="z-50 min-w-40 rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg"
+          className="bg-popover text-popover-foreground z-50 min-w-40 rounded-xl border p-1 shadow-lg"
         >
           {items.map((item) => (
             <DropdownMenuPrimitive.Item
               key={item.label}
               onSelect={item.onSelect}
               className={cn(
-                "flex cursor-default items-center gap-2 rounded-lg px-3 py-2 text-sm outline-none transition-colors focus:bg-muted",
+                "focus:bg-muted flex cursor-default items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors outline-none",
                 item.destructive &&
                   "text-destructive focus:bg-destructive/10 focus:text-destructive",
               )}
@@ -50,4 +50,3 @@ export function DropdownMenu({
     </DropdownMenuPrimitive.Root>
   );
 }
-

@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const CUSTOM_ANSWER = "Something else";
 
@@ -32,7 +32,7 @@ export function QuickAnswers({
             className={cn(
               "hover:border-accent-edge/60 hover:bg-violet-tint h-8 rounded-full border bg-white px-3.5 text-[13px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
               isCustom
-                ? "text-muted-foreground border-dashed border-input"
+                ? "text-muted-foreground border-input border-dashed"
                 : "border-input text-foreground",
             )}
           >

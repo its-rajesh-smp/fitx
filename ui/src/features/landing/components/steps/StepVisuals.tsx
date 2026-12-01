@@ -1,11 +1,27 @@
 import { Check } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const ABOUT_CHIPS = [
-  { label: "Beginner", className: "group-hover:border-peach-edge group-hover:bg-peach-tint group-hover:text-peach-ink" },
-  { label: "Full body", className: "group-hover:border-iris-edge group-hover:bg-iris-tint group-hover:text-iris-ink [transition-delay:60ms]" },
-  { label: "Dumbbells", className: "group-hover:border-rose-edge group-hover:bg-rose-tint group-hover:text-rose-ink [transition-delay:120ms]" },
-  { label: "30 min", className: "group-hover:border-accent-edge/60 group-hover:bg-accent [transition-delay:180ms]" },
+  {
+    label: "Beginner",
+    className:
+      "group-hover:border-peach-edge group-hover:bg-peach-tint group-hover:text-peach-ink",
+  },
+  {
+    label: "Full body",
+    className:
+      "group-hover:border-iris-edge group-hover:bg-iris-tint group-hover:text-iris-ink [transition-delay:60ms]",
+  },
+  {
+    label: "Dumbbells",
+    className:
+      "group-hover:border-rose-edge group-hover:bg-rose-tint group-hover:text-rose-ink [transition-delay:120ms]",
+  },
+  {
+    label: "30 min",
+    className:
+      "group-hover:border-accent-edge/60 group-hover:bg-accent [transition-delay:180ms]",
+  },
 ];
 
 /** Chips that light up, one by one, as the card is hovered. */
@@ -16,7 +32,7 @@ export function AboutYouVisual() {
         <span
           key={chip.label}
           className={cn(
-            "rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-muted shadow-card transition-colors duration-300",
+            "border-line bg-surface text-muted shadow-card rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors duration-300",
             chip.className,
           )}
         >
@@ -45,11 +61,11 @@ export function WeekVisual() {
         <div key={index} className="flex flex-col items-center gap-2">
           <span
             className={cn(
-              "w-5 rounded-md bg-iris-ink/25 transition-all duration-500 ease-calm group-hover:bg-iris-ink/70",
+              "bg-iris-ink/25 ease-calm group-hover:bg-iris-ink/70 w-5 rounded-md transition-all duration-500",
               bar.height,
             )}
           />
-          <span className="font-mono text-[10px] text-subtle">{bar.day}</span>
+          <span className="text-subtle font-mono text-[10px]">{bar.day}</span>
         </div>
       ))}
     </div>
@@ -69,11 +85,11 @@ export function TrainVisual() {
       {CHECK_ROWS.map((row) => (
         <div
           key={row.name}
-          className="flex items-center gap-2.5 rounded-xl bg-surface px-3 py-2 shadow-card"
+          className="bg-surface shadow-card flex items-center gap-2.5 rounded-xl px-3 py-2"
         >
           <span
             className={cn(
-              "flex size-4.5 items-center justify-center rounded-full border border-line-strong text-transparent transition-colors duration-300 group-hover:border-accent-edge group-hover:bg-accent-edge group-hover:text-white",
+              "border-line-strong group-hover:border-accent-edge group-hover:bg-accent-edge flex size-4.5 items-center justify-center rounded-full border text-transparent transition-colors duration-300 group-hover:text-white",
               row.delay,
             )}
           >
@@ -81,7 +97,7 @@ export function TrainVisual() {
           </span>
           <span
             className={cn(
-              "text-xs font-semibold transition-colors duration-300 group-hover:text-subtle",
+              "group-hover:text-subtle text-xs font-semibold transition-colors duration-300",
               row.delay,
             )}
           >

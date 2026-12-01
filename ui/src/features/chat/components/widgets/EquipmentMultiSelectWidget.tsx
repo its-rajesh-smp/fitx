@@ -10,7 +10,7 @@ import {
   WIDGET_CHIP_CLASS,
   WIDGET_CHIP_SELECTED_CLASS,
 } from "@/features/chat/constants/widgetTones";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const TARGET_DETAILS = {
   "Gym Access": {
@@ -76,7 +76,7 @@ export function EquipmentMultiSelectWidget({
               disabled={disabled}
               aria-pressed={isSelected}
               className={cn(
-                "hover:border-accent-edge/50 hover:bg-violet-tint/50 h-auto min-h-16 justify-start gap-3 rounded-2xl border-border bg-white px-3 py-3 text-left whitespace-normal",
+                "hover:border-accent-edge/50 hover:bg-violet-tint/50 border-border h-auto min-h-16 justify-start gap-3 rounded-2xl bg-white px-3 py-3 text-left whitespace-normal",
                 isSelected &&
                   "border-accent-edge bg-accent hover:bg-accent text-foreground",
               )}
@@ -85,7 +85,7 @@ export function EquipmentMultiSelectWidget({
               <span
                 className={cn(
                   "bg-violet-tint text-violet-ink flex size-9 shrink-0 items-center justify-center rounded-xl",
-                  isSelected && "bg-white text-violet-ink",
+                  isSelected && "text-violet-ink bg-white",
                 )}
               >
                 <Icon className="size-4.5" />

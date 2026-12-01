@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import type { ProgramPlan } from "@/features/program/types/program";
 import { WorkoutPlannerPanel } from "@/features/program/components/WorkoutPlannerPanel";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 interface DesktopPlannerProps {
   plan: ProgramPlan;
@@ -34,4 +34,3 @@ export function DesktopPlanner({
     </motion.div>
   );
 }
-

@@ -12,7 +12,7 @@ import type {
   ActiveChatStatus,
   SendChatMessage,
 } from "@/features/chat/types/chatUi";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 interface ChatMessageItemProps {
   message: ChatMessage;

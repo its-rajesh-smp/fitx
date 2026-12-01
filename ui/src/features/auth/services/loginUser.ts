@@ -1,4 +1,4 @@
-import { api, type ApiEnvelope } from "@/lib/api";
+import { api, type ApiEnvelope } from "@/libs/api";
 import type { LoginValues } from "@/features/auth/components/forms/authSchemas";
 import type { AuthResponse } from "@/features/auth/types/user";
 

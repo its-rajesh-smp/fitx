@@ -1,4 +1,4 @@
-import { api, type ApiEnvelope } from "@/lib/api";
+import { api, type ApiEnvelope } from "@/libs/api";
 import type { ChatMessage, ChatThread } from "@/features/chat/types/chat";
 
 export const getChats = async (): Promise<{

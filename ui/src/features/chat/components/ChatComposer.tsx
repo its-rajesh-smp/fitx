@@ -1,7 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 const MAX_TEXTAREA_HEIGHT = 160;
 const PLACEHOLDER_ROTATION_INTERVAL = 3000;

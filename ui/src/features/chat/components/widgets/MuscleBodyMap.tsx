@@ -1,5 +1,5 @@
 import { EXERCISE_MUSCLES } from "@/features/chat/constants/exerciseFilters";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 

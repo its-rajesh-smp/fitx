@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SetBadge } from "@/features/landing/components/ui/SetBadge";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 export function SectionHeading({
   index,
@@ -26,7 +26,9 @@ export function SectionHeading({
       <h2 className="text-4xl font-medium tracking-[-0.025em] text-balance sm:text-5xl sm:leading-[1.1]">
         {title}
       </h2>
-      <p className="text-lg leading-relaxed text-pretty text-muted">{description}</p>
+      <p className="text-muted text-lg leading-relaxed text-pretty">
+        {description}
+      </p>
     </div>
   );
 }

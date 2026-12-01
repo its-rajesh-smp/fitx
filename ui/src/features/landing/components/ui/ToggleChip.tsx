@@ -1,5 +1,5 @@
 import { Check, Plus } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/libs/utils";
 
 export function ToggleChip({
   label,
@@ -34,7 +34,7 @@ export function ToggleChip({
           aria-hidden
           strokeWidth={3}
           className={cn(
-            "absolute inset-0 size-3.5 text-accent transition-all duration-200",
+            "text-accent absolute inset-0 size-3.5 transition-all duration-200",
             selected ? "scale-100 opacity-100" : "scale-50 opacity-0",
           )}
         />
